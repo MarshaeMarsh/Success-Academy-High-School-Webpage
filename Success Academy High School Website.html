@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Success Academy High School - Sixth Form IT Programme</title>
+
+<style>
+* {
+    margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #333;
+	    overflow-x: hidden;
+        }
+/* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #60a5fa, #93c5fd);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+        
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 30%; top: 60%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 50%; top: 30%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 70%; top: 70%; animation-delay: 6s; }
+        .particle:nth-child(5) { left: 90%; top: 40%; animation-delay: 8s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(360deg); opacity: 1; }
+        }
+
+
+/* ===== HERO IMAGE (TOP, NO FADE) ===== */
+.hero-image {
+    width: 100%;
+    height: 80vh;
+    background: url("images/hero-it.png") center/cover no-repeat;
+}
+
+/* ===== LOGO BAR ===== */
+.logo-bar {
+    background: white;
+    text-align: left;
+    padding: 20px 0;
+}
+
+.logo-bar img {
+    width: 120px;
+    height: auto;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+            background: rgba(30, 64, 175, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            margin: 0;
+            position: relative;
+        }
+        
+        nav ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #60a5fa, #93c5fd);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+ /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(239, 246, 255, 0.95) 0%, rgba(219, 234, 254, 0.95) 100%);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1.2s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: slideUp 1s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .hero p {
+            font-size: 22px;
+            color: #475569;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            animation: slideUp 1s ease-out 0.3s both;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 18px 45px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.4);
+            transition: all 0.3s ease;
+            animation: slideUp 1s ease-out 0.6s both;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(30, 58, 138, 0.6);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .content-section {
+            margin-bottom: 70px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .content-section h2 {
+            color: #1e3a8a;
+            font-size: 36px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid transparent;
+            background: linear-gradient(to right, #3b82f6 0%, #60a5fa 100%);
+            background-size: 100% 4px;
+            background-position: 0 100%;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        
+        .content-section h3 {
+            color: #1e40af;
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 18px;
+        }
+        
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid #3b82f6;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+            transition: all 0.4s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.3);
+        }
+        
+        .card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+        
+        .card h3 {
+            color: #1e3a8a;
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+        
+        .card p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 35px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border-left: 6px solid #3b82f6;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .highlight-box h3 {
+            color: #1e3a8a;
+            margin-top: 0;
+            font-size: 26px;
+        }
+        
+        /* Tips Section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .tip-item {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            padding: 28px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tip-item::before {
+            content: '💡';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 30px;
+            opacity: 0.2;
+            transition: all 0.3s ease;
+        }
+        
+        .tip-item:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .tip-item:hover::before {
+            opacity: 0.6;
+            transform: rotate(15deg) scale(1.2);
+        }
+        
+        .tip-item h4 {
+            color: #1e40af;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        /* Resource Links */
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 30px;
+        }
+        
+        .resource-link {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 15px 28px;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+        
+        .resource-link:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .resource-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+        
+        .resource-link span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(30, 58, 138, 0.5);
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: #e0e7ff;
+            font-size: 15px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 15px;
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.6);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li a {
+                padding: 15px;
+                border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .content-section h2 {
+                font-size: 28px;
+            }
+            
+            .info-cards,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+ 
+<body>
+
+
+<!-- HERO IMAGE AT EXTREME TOP -->
+<div class="hero-image"></div>
+
+<!-- LOGO -->
+<div class="logo-bar">
+    <img src="images/logo.png" alt="Success Academy Logo">
+</div>
+
+<nav>
+ <div class="nav-container">
+    <ul>
+         <li><a href="#home">Home</a></li>
+         <li><a href="#about">About Us</a></li>
+         <li><a href="#programme">Programmes</a></li>
+         <li><a href="#admissions">Admissions</a></li>
+         <li><a href="#contact">Contact</a></li>
+    </ul>
+ </div>
+</nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About the Programme -->
+        <section class="content-section" id="programme">
+            <h2>About the Sixth Form IT Programme</h2>
+            <p>Welcome to Success Academy High School's Sixth Form Information Technology programme. We are proud to offer a comprehensive and rigorous curriculum designed to prepare students for higher education and careers in the ever-evolving field of technology.</p>
+            
+            <p>Our programme serves dedicated students across Upper Sixth and Lower Sixth forms, providing them with the knowledge, skills, and practical experience needed to excel in CSEC Information Technology examinations and beyond.</p>
+            
+            <h3>Programme Overview</h3>
+            <p>The IT programme at Success Academy combines theoretical knowledge with hands-on practical experience. Students engage with cutting-edge technology and develop critical thinking skills that will serve them throughout their academic and professional careers.</p>
+            
+            <div class="info-cards">
+                <div class="card">
+                    <h3>Curriculum Excellence</h3>
+                    <p>Our curriculum covers database management, spreadsheet applications, programming, web design, and problem-solving techniques aligned with CSEC standards.</p>
+                </div>
+                <div class="card">
+                    <h3>Practical Learning</h3>
+                    <p>Students work on real-world projects and school-based assessments that develop practical skills applicable to future careers.</p>
+                </div>
+                <div class="card">
+                    <h3>Expert Faculty</h3>
+                    <p>Learn from experienced IT professionals committed to student success and individual academic growth.</p>
+                </div>
+            </div>
+        </section>
+
+<section class="content-section" id="programme">
+        <h2>Why Choose Our IT Programme?</h2>
+
+        <img src="images/programme.png" class="section-image" alt="IT Programme">
+
+        <div class="info-cards">
+            <div class="card">
+                <h3>Industry-Relevant Skills</h3>
+                <p>Learn programming, networking, cybersecurity, and digital systems used in real workplaces.</p>
+            </div>
+            <div class="card">
+                <h3>Experienced Teachers</h3>
+                <p>Our staff guide students using practical lessons and modern technology.</p>
+            </div>
+            <div class="card">
+                <h3>Hands-On Learning</h3>
+                <p>Projects, labs, and teamwork help students build confidence and experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="careers">
+        <h2>Future Careers in IT</h2>
+
+        <img src="images/careers.png" class="section-image" alt="IT Careers">
+
+        <p>
+            Graduates can progress into careers such as software development,
+            cybersecurity, data analysis, and network engineering.
+        </p>
+    </section>
+        
+        <!-- Assessment Structure -->
+        <section class="content-section">
+            <h2>Assessment Structure</h2>
+            <p>Understanding how you will be assessed is crucial to your success in the IT programme. Our assessment system is designed to evaluate your comprehensive understanding of Information Technology concepts and your ability to apply them.</p>
+            
+            <div class="highlight-box">
+                <h3>How Grades Are Calculated</h3>
+                <ul>
+                    <li><strong>Coursework (50%):</strong> This includes Test 1, Test 2, Test 3, and your Project. Your coursework score is the average of these four components.</li>
+                    <li><strong>Examination (50%):</strong> The end-of-term examination accounts for the remaining 50% of your final grade.</li>
+                    <li><strong>Letter Grades:</strong> A (80% and above), B (60-79%), C (50-59%), D (40-49%), E (below 40%)</li>
+                    <li><strong>Honours Recognition:</strong> Students achieving 80% or higher receive Honours status; others receive Pass status.</li>
+                </ul>
+            </div>
+              </section>
+        
+        <!-- Annual Review Meeting -->
+        <section class="content-section">
+            <h2>Annual Review Meeting Information</h2>
+            <p>Parent-teacher communication is essential to student success. Our Annual Review Meetings provide an opportunity for parents and guardians to engage directly with teachers about their child's academic progress.</p>
+            
+            <h3>Purpose of Review Meetings</h3>
+            <ul>
+                <li>Discuss individual student performance and progress</li>
+                <li>Review coursework scores and examination results</li>
+                <li>Identify areas of strength and opportunities for improvement</li>
+                <li>Provide personalized recommendations for academic success</li>
+                <li>Address any concerns or questions from parents/guardians</li>
+                <li>Set goals for the upcoming term</li>
+            </ul>
+            
+            <h3>When Review Meetings Occur</h3>
+            <p>Review Meetings are held at the end of each term, typically in December, April, and July. Parents and guardians receive formal invitations with scheduled appointment times at least two weeks in advance.</p>
+            
+            <h3>What Parents Can Expect</h3>
+            <p>During the meeting, you will receive a comprehensive grade report showing your child's performance across all assessments. Teachers will discuss specific strengths, areas needing improvement, and provide actionable recommendations. You will have the opportunity to ask questions and discuss any concerns.</p>
+            
+            <h3>How to Prepare</h3>
+            <ul>
+                <li>Review your child's recent test scores and project work</li>
+                <li>Discuss with your child their experience in the programme</li>
+                <li>Prepare specific questions or concerns you wish to address</li>
+                <li>Bring a notepad to record recommendations and action items</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <h3>Contact Information for Scheduling</h3>
+                <p><strong>IT Department Head:</strong> Ms. Patricia Williams</p>
+                <p><strong>Email:</strong> p.williams@successacademy.edu.jm</p>
+                <p><strong>Phone:</strong> (876) 555-1234 ext. 205</p>
+                <p><strong>Office Hours:</strong> Monday - Friday, 8:00 AM - 3:30 PM</p>
+            </div>
+        </section>
+        
+         <!-- Time Management Tips -->
+        <section class="content-section">
+            <h2>Time Management Tips for Students</h2>
+            <p>Balancing coursework, exam preparation, and personal commitments can be challenging. Effective time management is essential for success in sixth form. Below are proven strategies to help you maximize your productivity and achieve your academic goals.</p>
+                 
+            <h3>Balancing Coursework and Exam Preparation</h3>
+            <p>Successful students maintain consistent effort throughout the term rather than cramming before exams. Dedicate time weekly to review previous topics while keeping up with new material. This approach reduces stress and improves retention.</p>
+            
+            <p><strong>📌 Quick Links Within This Page:</strong></p>
+            <ul>
+                <li><a href="#programme" style="color: #3b82f6; text-decoration: none; font-weight: 500;">Jump to Programme Information ↑</a></li>
+                <li><a href="#admissions" style="color: #3b82f6; text-decoration: none; font-weight: 500;">Jump to Admissions Section ↓</a></li>
+                <li><a href="#contact" style="color: #3b82f6; text-decoration: none; font-weight: 500;">Jump to Contact Information ↓</a></li>
+            </ul>
+            
+            <p style="margin-top: 20px;"><strong>🔗 External Resource:</strong></p>
+            <p><a href="Sucess Academy Time Managment Tip.html" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: 500; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(59, 130, 246, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(30, 58, 138, 0.3)'">📚 View Complete Time Management Guide</a></p>
+           
+        </section>
+        
+        <!-- Entry Requirements -->
+        <section class="content-section" id="admissions">
+            <h2>Programme Entry Requirements</h2>
+            <p>To enroll in our Sixth Form IT programme, students must meet the following requirements:</p>
+            <ul>
+                <li>Minimum of five CSEC subjects with grades I, II, or III</li>
+                <li>Mathematics (grade I, II, or III preferred)</li>
+                <li>English Language (grade I, II, or III required)</li>
+                <li>Strong interest in technology and problem-solving</li>
+                <li>Commitment to completing coursework and SBA requirements</li>
+            </ul>
+               
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p>Success Academy High School</p>
+                <p>15 Education Drive</p>
+                <p>Kingston, Jamaica</p>
+                <p>Phone: (876) 555-1234</p>
+                <p>Email: info@successacademy.edu.jm</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#programme">IT Programme</a>
+                <a href="#admissions">Admissions</a>
+                <a href="#">Student Portal</a>
+                <a href="#">Parent Portal</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Office Hours</h3>
+                <p>Monday - Friday: 8:00 AM - 4:00 PM</p>
+                <p>Saturday: 9:00 AM - 12:00 PM</p>
+                <p>Sunday: Closed</p>
+                <p style="margin-top: 15px;">For urgent matters, please call our main office.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Success Academy High School. All rights reserved. | Excellence Through Knowledge</p>
+        </div>
+    </footer>
+</body>
+</html>
